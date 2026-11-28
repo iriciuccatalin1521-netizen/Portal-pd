@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17212d">
+<title>Operativ Pd No name</title>
+<style>
+:root {
+  --bg:#202a35; --panel:#2b3744; --panel2:#354352; --line:#465565;
+  --text:#f0f2f4; --muted:#bdc6cf; --accent:#557da5; --accent-hover:#466b91;
+  --good:#6eb58a;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; color:var(--text);
+  background:var(--bg); font:15px Arial, Helvetica, sans-serif;
+  display:flex; flex-direction:column;
+}
+header {
+  min-height:66px; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 26px; background:#17212d; border-bottom:1px solid #3d4b59;
+}
+.brand { display:flex; align-items:center; gap:12px; }
+.crest {
+  width:38px;height:38px;border:1px solid #73869a;border-radius:4px;
+  display:grid;place-items:center;background:#26394d;font-size:20px;
+}
+.brand-name { font-weight:bold; letter-spacing:.04em; }
+.brand-sub { color:var(--muted);font-size:11px;margin-top:3px; }
+.header-status { color:#c8d1d9;font-size:12px; }
+main { width:min(100% - 32px, 980px); margin:42px auto; flex:1; }
+.intro { text-align:center; margin-bottom:28px; }
+.intro h1 { margin:0 0 8px;font-size:27px;font-weight:600; }
+.intro p { margin:0;color:var(--muted); }
+.layout { display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start; }
+.panel {
+  background:var(--panel); border:1px solid var(--line); border-radius:5px;
+  padding:22px;
+}
+.panel h2 { margin:0 0 7px;font-size:18px;font-weight:600; }
+.panel-desc { margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5; }
+label { display:block;margin:13px 0 6px;font-size:13px;color:#e1e6eb; }
+input {
+  width:100%;height:42px;padding:0 11px;border-radius:3px;
+  border:1px solid #647487;background:#202c38;color:white;outline:none;
+}
+input:focus { border-color:#8eafd0; }
+button {
+  border:0;border-radius:3px;background:var(--accent);color:white;
+  min-height:42px;padding:0 16px;font-weight:bold;cursor:pointer;
+}
+button:hover { background:var(--accent-hover); }
+button:disabled { opacity:.5;cursor:not-allowed; }
+.primary { width:100%;margin-top:17px; }
+.discord { width:100%;background:#5865f2;margin-top:13px; }
+.discord:hover { background:#4752c4; }
+.note {
+  margin-top:15px;padding:11px 12px;background:#25313e;border-left:3px solid #8297ac;
+  color:#cbd3db;font-size:12px;line-height:1.5;
+}
+.divider { height:1px;background:var(--line);margin:19px 0; }
+.features { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px; }
+.feature { padding:13px;background:#25313e;border:1px solid #3d4b59;border-radius:3px; }
+.feature strong { display:block;font-size:13px;margin-bottom:4px; }
+.feature span { color:var(--muted);font-size:12px; }
+.pin { letter-spacing:8px;font-size:19px;text-align:center; }
+footer {
+  padding:16px 24px;background:#17212d;border-top:1px solid #3d4b59;
+  color:#aeb9c4;font-size:12px;display:flex;justify-content:space-between;gap:10px;
+}
+.hidden { display:none; }
+.small-link { background:none;border:0;color:#b9d0e7;padding:0;min-height:0;text-decoration:underline;font-weight:normal; }
+.message { margin-top:12px;font-size:12px;color:#f0c77a;min-height:18px; }
+@media(max-width:700px) {
+  header {padding:12px 16px}.header-status{display:none}
+  main {margin:26px auto}.layout {grid-template-columns:1fr}
+  .intro h1 {font-size:23px}.features{grid-template-columns:1fr}
+  footer {flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="crest">★</div>
+    <div>
+      <div class="brand-name">OPERATIV PD NO NAME</div>
+      <div class="brand-sub">SISTEM INTERN DE EVIDENȚĂ</div>
+    </div>
+  </div>
+  <div class="header-status">● Portal disponibil</div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Portal Operativ</h1>
+    <p>Acces pentru personalul autorizat</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Autentificare</h2>
+      <p class="panel-desc">Introdu ID-ul de polițist și PIN-ul personal pentru a intra în portal.</p>
+      <form id="loginForm">
+        <label for="policeId">ID polițist</label>
+        <input id="policeId" name="policeId" placeholder="Ex.: PD-102" autocomplete="username" required>
+        <label for="loginPin">PIN din 4 cifre</label>
+        <input id="loginPin" class="pin" name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password" required>
+        <button class="primary" type="submit">Intră în portal</button>
+        <div class="message" id="loginMessage" aria-live="polite"></div>
+      </form>
+      <div class="note">După asocierea inițială cu Discord, autentificarea obișnuită se face doar cu ID-ul de polițist și PIN-ul personal.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Prima conectare</h2>
+      <p class="panel-desc">Asociază o singură dată contul Discord cu ID-ul tău de polițist. Apoi îți vei crea PIN-ul personal.</p>
+      <form id="linkForm">
+        <label for="newPoliceId">ID polițist</label>
+        <input id="newPoliceId" placeholder="Introdu ID-ul primit" required>
+        <button class="discord" type="submit">Conectează Discord o singură dată</button>
+        <div class="message" id="linkMessage" aria-live="polite"></div>
+      </form>
+      <div class="divider"></div>
+      <div class="note">Discord este folosit numai pentru verificarea și asocierea inițială a identității. Nu va fi cerut la fiecare autentificare.</div>
+    </section>
+  </div>
+
+  <div class="features">
+    <div class="feature"><strong>Evidență persoane</strong><span>Consultare și gestionare înregistrări</span></div>
+    <div class="feature"><strong>Documente operative</strong><span>Procese-verbale și rapoarte</span></div>
+    <div class="feature"><strong>Cod penal și rutier</strong><span>Legislație și sancțiuni</span></div>
+    <div class="feature"><strong>Panou IT</strong><span>Administrare conturi și resetare PIN</span></div>
+  </div>
+</main>
+
+<footer>
+  <span>Acces restricționat – doar pentru personal autorizat</span>
+  <span>Operativ Pd No name</span>
+</footer>
+
+<script>
+const loginPin = document.getElementById('loginPin');
+loginPin.addEventListener('input', () => {
+  loginPin.value = loginPin.value.replace(/\\D/g, '').slice(0, 4);
+});
+
+document.getElementById('loginForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.getElementById('loginMessage').textContent =
+    'Interfață demonstrativă: autentificarea reală se activează după conectarea API-ului și a bazei de date.';
+});
+
+document.getElementById('linkForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.getElementById('linkMessage').textContent =
+    'Interfață demonstrativă: butonul va porni asocierea Discord prin OAuth după configurarea serverului.';
+});
+</script>
+</body>
+</html>
