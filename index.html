@@ -3,160 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17212d">
-<title>Operativ Pd No name</title>
+<meta name="theme-color" content="#263442">
+<title>Operativ Pd No name - MDT</title>
 <style>
-:root {
-  --bg:#202a35; --panel:#2b3744; --panel2:#354352; --line:#465565;
-  --text:#f0f2f4; --muted:#bdc6cf; --accent:#557da5; --accent-hover:#466b91;
-  --good:#6eb58a;
+:root{
+  --navy:#263746; --navy-dark:#1d2b38; --blue:#496b88;
+  --page:#dfe4e8; --paper:#f7f8f9; --border:#aeb8c1;
+  --text:#202a32; --muted:#64717c; --white:#fff;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0; min-height:100vh; color:var(--text);
-  background:var(--bg); font:15px Arial, Helvetica, sans-serif;
-  display:flex; flex-direction:column;
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:14px Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.header{
+  height:58px;background:var(--navy-dark);color:#fff;border-bottom:3px solid #60788d;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px
 }
-header {
-  min-height:66px; display:flex; align-items:center; justify-content:space-between;
-  padding:12px 26px; background:#17212d; border-bottom:1px solid #3d4b59;
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:34px;height:34px;border:1px solid #91a0ac;display:grid;place-items:center;font-size:18px;color:#e9eef2}
+.brand-title{font-weight:bold;font-size:14px;letter-spacing:.4px}
+.brand-sub{font-size:10px;color:#c2ccd4;margin-top:3px}
+.header-right{font-size:12px;color:#d4dce2}
+.wrap{max-width:1220px;margin:22px auto;padding:0 16px}
+.login-screen{min-height:calc(100vh - 110px);display:flex;align-items:flex-start;justify-content:center;padding-top:65px}
+.login-box{width:390px;background:var(--paper);border:1px solid var(--border)}
+.box-title{background:#e9edf0;border-bottom:1px solid var(--border);padding:12px 15px;font-weight:bold;color:#273947}
+.login-body{padding:20px}
+.login-body p{margin:0 0 17px;color:var(--muted);line-height:1.45}
+label{display:block;font-weight:bold;font-size:12px;margin:13px 0 5px}
+input,select,textarea{
+  width:100%;border:1px solid #9ca9b3;background:#fff;padding:9px 10px;color:#202a32;border-radius:0
 }
-.brand { display:flex; align-items:center; gap:12px; }
-.crest {
-  width:38px;height:38px;border:1px solid #73869a;border-radius:4px;
-  display:grid;place-items:center;background:#26394d;font-size:20px;
+input:focus,select:focus,textarea:focus{outline:1px solid #527797;border-color:#527797}
+.pin{text-align:center;letter-spacing:9px;font-size:18px}
+.btn{border:1px solid #344b5e;background:#496b88;color:#fff;padding:9px 14px}
+.btn:hover{background:#3d5c77}
+.btn-light{background:#e8ecef;color:#263746;border:1px solid #9eabb5;padding:8px 12px}
+.btn-light:hover{background:#dce3e8}
+.full{width:100%;margin-top:17px}
+.info{border:1px solid #c2cbd2;background:#eef1f3;padding:10px;margin-top:16px;font-size:11px;line-height:1.5;color:#52606b}
+.small-link{background:none;border:0;color:#3e6687;text-decoration:underline;padding:0;margin-top:13px;font-size:12px}
+.app-screen{display:none}
+.app-layout{display:grid;grid-template-columns:205px minmax(0,1fr);border:1px solid #aeb8c1;background:#f7f8f9;min-height:690px}
+.sidebar{background:#e9edf0;border-right:1px solid #aeb8c1}
+.side-heading{background:#d7dfe5;padding:12px 13px;font-size:11px;font-weight:bold;color:#465764;border-bottom:1px solid #b8c2ca}
+.nav{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d0d7dd;background:transparent;padding:12px 14px;color:#293945}
+.nav:hover,.nav.active{background:#d4dfe7;color:#1e3d56;font-weight:bold;border-left:4px solid #496b88;padding-left:10px}
+.side-note{padding:14px;font-size:11px;line-height:1.5;color:#687580}
+.main{min-width:0}
+.toolbar{height:42px;background:#eef1f3;border-bottom:1px solid #c0c9d0;display:flex;justify-content:space-between;align-items:center;padding:0 15px;font-size:12px}
+.user-tools{display:flex;align-items:center;gap:12px}
+.content{padding:18px}
+.page-title{font-size:20px;font-weight:bold;margin:0 0 4px;color:#263746}
+.page-sub{font-size:12px;color:#697680;margin:0 0 17px}
+.notice{background:#eef2f4;border:1px solid #c4cdd4;padding:9px 11px;font-size:12px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.stat{border:1px solid #b7c1c9;background:#fff;padding:12px}
+.stat-title{font-size:11px;color:#64717c}
+.stat-value{font-size:21px;font-weight:bold;margin-top:7px;color:#263746}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.panel{border:1px solid #b7c1c9;background:#fff;margin-bottom:12px}
+.panel-head{background:#e8edf0;border-bottom:1px solid #c3ccd3;padding:10px 12px;font-weight:bold;font-size:13px}
+.panel-body{padding:12px}
+.activity{padding:9px 0;border-bottom:1px solid #e0e4e7;font-size:12px}
+.activity:last-child{border-bottom:0}
+.activity small{display:block;color:#77838d;margin-top:4px}
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick-links button{background:#f0f3f5;border:1px solid #b7c2ca;color:#2d4354;text-align:left;padding:12px 10px}
+.quick-links button:hover{background:#e4eaee}
+.quick-links b{display:block;font-size:12px}
+.quick-links small{display:block;color:#697680;margin-top:4px;font-size:11px}
+.view{display:none}.view.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .wide{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions .btn{width:auto;margin:0}
+.placeholder{padding:15px;border:1px solid #c4ccd3;background:#fff;color:#687580;font-size:12px}
+.footer{background:#e9edf0;border-top:1px solid #c1cad1;color:#65717b;padding:12px 18px;font-size:11px;display:flex;justify-content:space-between}
+.message{color:#8a5b19;font-size:12px;min-height:18px;margin-top:9px}
+@media(max-width:760px){
+ .header{padding:0 12px}.header-right{display:none}
+ .wrap{margin:12px auto;padding:0 8px}
+ .app-layout{grid-template-columns:1fr}
+ .sidebar{display:flex;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aeb8c1}
+ .side-heading,.side-note{display:none}
+ .nav{width:auto;border:0;padding:10px;font-size:12px}
+ .nav.active{padding-left:7px}
+ .stats{grid-template-columns:1fr 1fr}
+ .columns{grid-template-columns:1fr}
+ .content{padding:12px}
+ .toolbar{padding:0 10px}
 }
-.brand-name { font-weight:bold; letter-spacing:.04em; }
-.brand-sub { color:var(--muted);font-size:11px;margin-top:3px; }
-.header-status { color:#c8d1d9;font-size:12px; }
-main { width:min(100% - 32px, 980px); margin:42px auto; flex:1; }
-.intro { text-align:center; margin-bottom:28px; }
-.intro h1 { margin:0 0 8px;font-size:27px;font-weight:600; }
-.intro p { margin:0;color:var(--muted); }
-.layout { display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start; }
-.panel {
-  background:var(--panel); border:1px solid var(--line); border-radius:5px;
-  padding:22px;
-}
-.panel h2 { margin:0 0 7px;font-size:18px;font-weight:600; }
-.panel-desc { margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5; }
-label { display:block;margin:13px 0 6px;font-size:13px;color:#e1e6eb; }
-input {
-  width:100%;height:42px;padding:0 11px;border-radius:3px;
-  border:1px solid #647487;background:#202c38;color:white;outline:none;
-}
-input:focus { border-color:#8eafd0; }
-button {
-  border:0;border-radius:3px;background:var(--accent);color:white;
-  min-height:42px;padding:0 16px;font-weight:bold;cursor:pointer;
-}
-button:hover { background:var(--accent-hover); }
-button:disabled { opacity:.5;cursor:not-allowed; }
-.primary { width:100%;margin-top:17px; }
-.discord { width:100%;background:#5865f2;margin-top:13px; }
-.discord:hover { background:#4752c4; }
-.note {
-  margin-top:15px;padding:11px 12px;background:#25313e;border-left:3px solid #8297ac;
-  color:#cbd3db;font-size:12px;line-height:1.5;
-}
-.divider { height:1px;background:var(--line);margin:19px 0; }
-.features { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px; }
-.feature { padding:13px;background:#25313e;border:1px solid #3d4b59;border-radius:3px; }
-.feature strong { display:block;font-size:13px;margin-bottom:4px; }
-.feature span { color:var(--muted);font-size:12px; }
-.pin { letter-spacing:8px;font-size:19px;text-align:center; }
-footer {
-  padding:16px 24px;background:#17212d;border-top:1px solid #3d4b59;
-  color:#aeb9c4;font-size:12px;display:flex;justify-content:space-between;gap:10px;
-}
-.hidden { display:none; }
-.small-link { background:none;border:0;color:#b9d0e7;padding:0;min-height:0;text-decoration:underline;font-weight:normal; }
-.message { margin-top:12px;font-size:12px;color:#f0c77a;min-height:18px; }
-@media(max-width:700px) {
-  header {padding:12px 16px}.header-status{display:none}
-  main {margin:26px auto}.layout {grid-template-columns:1fr}
-  .intro h1 {font-size:23px}.features{grid-template-columns:1fr}
-  footer {flex-direction:column}
-}
+@media(max-width:460px){.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.login-box{width:100%}.quick-links{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
+<header class="header">
   <div class="brand">
-    <div class="crest">★</div>
-    <div>
-      <div class="brand-name">OPERATIV PD NO NAME</div>
-      <div class="brand-sub">SISTEM INTERN DE EVIDENȚĂ</div>
-    </div>
+    <div class="crest">PD</div>
+    <div><div class="brand-title">OPERATIV PD NO NAME</div><div class="brand-sub">SISTEM INTERN DE EVIDENȚĂ</div></div>
   </div>
-  <div class="header-status">● Portal disponibil</div>
+  <div class="header-right">Portal operativ · Acces personal autorizat</div>
 </header>
 
-<main>
-  <section class="intro">
-    <h1>Portal Operativ</h1>
-    <p>Acces pentru personalul autorizat</p>
-  </section>
-
-  <div class="layout">
-    <section class="panel">
-      <h2>Autentificare</h2>
-      <p class="panel-desc">Introdu ID-ul de polițist și PIN-ul personal pentru a intra în portal.</p>
+<main class="wrap">
+<section id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="box-title">Autentificare în sistem</div>
+    <div class="login-body">
+      <p>Introdu datele de acces atribuite de departamentul IT.</p>
       <form id="loginForm">
         <label for="policeId">ID polițist</label>
-        <input id="policeId" name="policeId" placeholder="Ex.: PD-102" autocomplete="username" required>
-        <label for="loginPin">PIN din 4 cifre</label>
-        <input id="loginPin" class="pin" name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password" required>
-        <button class="primary" type="submit">Intră în portal</button>
+        <input id="policeId" placeholder="Ex.: PD-102" autocomplete="username" required>
+        <label for="pin">PIN personal</label>
+        <input id="pin" class="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password" required>
+        <button class="btn full" type="submit">Autentificare</button>
         <div class="message" id="loginMessage" aria-live="polite"></div>
       </form>
-      <div class="note">După asocierea inițială cu Discord, autentificarea obișnuită se face doar cu ID-ul de polițist și PIN-ul personal.</div>
-    </section>
-
-    <section class="panel">
-      <h2>Prima conectare</h2>
-      <p class="panel-desc">Asociază o singură dată contul Discord cu ID-ul tău de polițist. Apoi îți vei crea PIN-ul personal.</p>
-      <form id="linkForm">
-        <label for="newPoliceId">ID polițist</label>
-        <input id="newPoliceId" placeholder="Introdu ID-ul primit" required>
-        <button class="discord" type="submit">Conectează Discord o singură dată</button>
-        <div class="message" id="linkMessage" aria-live="polite"></div>
-      </form>
-      <div class="divider"></div>
-      <div class="note">Discord este folosit numai pentru verificarea și asocierea inițială a identității. Nu va fi cerut la fiecare autentificare.</div>
-    </section>
+      <div class="info">La prima conectare, contul Discord va fi verificat și asociat o singură dată cu ID-ul de polițist. La conectările următoare vei folosi doar ID-ul și PIN-ul de 4 cifre.</div>
+      <button class="small-link" id="previewButton">Previzualizează interfața MDT</button>
+    </div>
   </div>
+</section>
 
-  <div class="features">
-    <div class="feature"><strong>Evidență persoane</strong><span>Consultare și gestionare înregistrări</span></div>
-    <div class="feature"><strong>Documente operative</strong><span>Procese-verbale și rapoarte</span></div>
-    <div class="feature"><strong>Cod penal și rutier</strong><span>Legislație și sancțiuni</span></div>
-    <div class="feature"><strong>Panou IT</strong><span>Administrare conturi și resetare PIN</span></div>
-  </div>
+<section id="appScreen" class="app-screen">
+ <div class="app-layout">
+  <aside class="sidebar">
+    <div class="side-heading">MENIU</div>
+    <button class="nav active" data-view="home">Panou principal</button>
+    <button class="nav" data-view="persons">Evidență persoane</button>
+    <button class="nav" data-view="documents">Documente A4</button>
+    <button class="nav" data-view="penal">Cod penal</button>
+    <button class="nav" data-view="traffic">Cod rutier</button>
+    <button class="nav" data-view="cases">Dosare</button>
+    <button class="nav" data-view="it">Panou IT</button>
+    <div class="side-note">Sistem intern. Accesul este permis doar personalului autorizat.</div>
+  </aside>
+  <section class="main">
+    <div class="toolbar">
+      <span>Operativ / <b id="currentSection">Panou principal</b></span>
+      <div class="user-tools"><span>Utilizator: Previzualizare</span><button class="btn-light" id="exitButton">Deconectare</button></div>
+    </div>
+    <div class="content">
+      <section class="view active" id="view-home">
+        <h1 class="page-title">Panou principal</h1>
+        <p class="page-sub">Situația generală a activității operative.</p>
+        <div class="notice">Bine ai venit în sistemul Operativ Pd No name.</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-title">Dosare active</div><div class="stat-value">—</div></div>
+          <div class="stat"><div class="stat-title">Documente emise</div><div class="stat-value">—</div></div>
+          <div class="stat"><div class="stat-title">Persoane în evidență</div><div class="stat-value">—</div></div>
+          <div class="stat"><div class="stat-title">Polițiști conectați</div><div class="stat-value">—</div></div>
+        </div>
+        <div class="columns">
+          <div class="panel"><div class="panel-head">Activitate recentă</div><div class="panel-body">
+            <div class="activity"><b>Nu există înregistrări.</b><small>Activitatea va fi afișată după conectarea bazei de date.</small></div>
+            <div class="activity"><b>Registru documente</b><small>Documentele emise vor apărea în această secțiune.</small></div>
+          </div></div>
+          <div class="panel"><div class="panel-head">Acces rapid</div><div class="panel-body"><div class="quick-links">
+            <button data-open="persons"><b>Persoane</b><small>Consultare evidență</small></button>
+            <button data-open="documents"><b>Document A4</b><small>Întocmire document</small></button>
+            <button data-open="cases"><b>Dosare</b><small>Dosare operative</small></button>
+            <button data-open="penal"><b>Cod penal</b><small>Articole și sancțiuni</small></button>
+          </div></div></div>
+        </div>
+      </section>
+      <section class="view" id="view-persons">
+        <h1 class="page-title">Evidență persoane</h1><p class="page-sub">Căutare și consultare persoane înregistrate.</p>
+        <div class="panel"><div class="panel-head">Căutare</div><div class="panel-body"><input placeholder="Introdu numele sau ID-ul RP"><p class="page-sub" style="margin:10px 0 0">Rezultatele vor fi afișate după conectarea bazei de date.</p></div></div>
+      </section>
+      <section class="view" id="view-documents">
+        <h1 class="page-title">Documente A4</h1><p class="page-sub">Întocmire și transmitere documente operative.</p>
+        <div class="panel"><div class="panel-head">Date document</div><div class="panel-body">
+          <div class="form-grid">
+            <div><label>Tip document</label><select><option>Raport de arestare</option><option>Proces-verbal de constatare</option><option>Proces-verbal de contravenție</option><option>Proces-verbal de ridicare bunuri</option><option>Raport de intervenție</option></select></div>
+            <div><label>ID RP</label><input placeholder="ID persoană"></div>
+            <div><label>Nume persoană</label><input placeholder="Nume și prenume"></div>
+            <div><label>Agent constatator</label><input placeholder="ID / nume agent"></div>
+            <div class="wide"><label>Fapta / motivul întocmirii</label><textarea rows="3" placeholder="Descrierea situației..."></textarea></div>
+            <div class="wide"><label>Informații suplimentare</label><textarea rows="3" placeholder="Detalii, probe, martori..."></textarea></div>
+          </div>
+          <div class="actions"><button class="btn" type="button">Generează document</button><button class="btn-light" type="button">Previzualizare A4</button><button class="btn-light" type="button">Trimite în Discord</button></div>
+          <p class="page-sub" style="margin:12px 0 0">Aceste acțiuni vor fi activate după conectarea serviciilor serverului.</p>
+        </div></div>
+      </section>
+      <section class="view" id="view-penal"><h1 class="page-title">Cod penal</h1><p class="page-sub">Articole, încadrări și sancțiuni.</p><div class="placeholder">Conținutul codului penal va fi introdus în această secțiune.</div></section>
+      <section class="view" id="view-traffic"><h1 class="page-title">Cod rutier</h1><p class="page-sub">Reguli de circulație și sancțiuni.</p><div class="placeholder">Conținutul codului rutier va fi introdus în această secțiune.</div></section>
+      <section class="view" id="view-cases"><h1 class="page-title">Dosare</h1><p class="page-sub">Dosare și evidența investigațiilor.</p><div class="placeholder">Dosarele vor fi afișate aici după conectarea bazei de date.</div></section>
+      <section class="view" id="view-it"><h1 class="page-title">Panou IT</h1><p class="page-sub">Administrare conturi, roluri și solicitări PIN.</p><div class="placeholder">Accesul la această secțiune va fi controlat prin roluri verificate pe server.</div></section>
+    </div>
+  </section>
+ </div>
+</section>
 </main>
-
-<footer>
-  <span>Acces restricționat – doar pentru personal autorizat</span>
-  <span>Operativ Pd No name</span>
-</footer>
-
+<footer class="footer"><span>Operativ Pd No name</span><span>Acces restricționat · Sistem RP</span></footer>
 <script>
-const loginPin = document.getElementById('loginPin');
-loginPin.addEventListener('input', () => {
-  loginPin.value = loginPin.value.replace(/\\D/g, '').slice(0, 4);
+const pin=document.getElementById('pin');
+pin.addEventListener('input',()=>pin.value=pin.value.replace(/\D/g,'').slice(0,4));
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('loginMessage').textContent='Autentificarea nu este încă activă. Aceasta va fi conectată la Discord și baza de date.';
 });
-
-document.getElementById('loginForm').addEventListener('submit', (event) => {
-  event.preventDefault();
-  document.getElementById('loginMessage').textContent =
-    'Interfață demonstrativă: autentificarea reală se activează după conectarea API-ului și a bazei de date.';
-});
-
-document.getElementById('linkForm').addEventListener('submit', (event) => {
-  event.preventDefault();
-  document.getElementById('linkMessage').textContent =
-    'Interfață demonstrativă: butonul va porni asocierea Discord prin OAuth după configurarea serverului.';
-});
+function showApp(){document.getElementById('loginScreen').style.display='none';document.getElementById('appScreen').style.display='block';}
+function showLogin(){document.getElementById('appScreen').style.display='none';document.getElementById('loginScreen').style.display='flex';}
+document.getElementById('previewButton').addEventListener('click',showApp);
+document.getElementById('exitButton').addEventListener('click',showLogin);
+function openView(name){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById('view-'+name).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===name));
+ const active=document.querySelector('.nav[data-view="'+name+'"]');
+ document.getElementById('currentSection').textContent=active?active.textContent:'MDT';
+}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>openView(n.dataset.view)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.open)));
 </script>
 </body>
 </html>
