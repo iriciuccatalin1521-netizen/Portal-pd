@@ -1,14 +1,7 @@
-
 {
-  "name": "portal-politie-mdt",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2"
+    "@neondatabase/serverless": "^1.0.0",
+    "bcryptjs": "^3.0.0",
+    "jose": "^6.0.0"
   }
 }
-
