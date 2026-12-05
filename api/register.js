@@ -4,12 +4,15 @@ import bcrypt from "bcryptjs";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Metodă nepermisă." });
+    return res.status(405).json({
+      success: false,
+      error: "Metodă nepermisă."
+    });
   }
 
   try {
     if (!process.env.DATABASE_URL) {
-      return res.status(500).json({ error: "Baza de date nu este configurată." });
+      throw new Error("DATABASE_URL nu este configurată.");
     }
 
     const {
@@ -20,35 +23,37 @@ export default async function handler(req, res) {
       pin
     } = req.body || {};
 
-    if (!police_id || !full_name || !rank || !department || !pin) {
+    if (
+      typeof police_id !== "string" ||
+      typeof full_name !== "string" ||
+      typeof rank !== "string" ||
+      typeof department !== "string" ||
+      typeof pin !== "string"
+    ) {
       return res.status(400).json({
-        error: "Completează toate câmpurile."
+        success: false,
+        error: "Date invalide."
       });
     }
 
-    if (!/^\d{4}$/.test(String(pin))) {
+    if (
+      !police_id.trim() ||
+      !full_name.trim() ||
+      !rank.trim() ||
+      !department.trim() ||
+      !/^\d{4}$/.test(pin)
+    ) {
       return res.status(400).json({
-        error: "PIN-ul trebuie să conțină exact 4 cifre."
+        success: false,
+        error: "Completează toate câmpurile corect."
       });
     }
 
     const sql = neon(process.env.DATABASE_URL);
 
-    const existing = await sql`
-      SELECT id FROM users
-      WHERE police_id = ${String(police_id).trim()}
-      LIMIT 1
-    `;
+    const pinHash = await bcrypt.hash(pin, 12);
 
-    if (existing.length > 0) {
-      return res.status(409).json({
-        error: "Acest ID de polițist este deja înregistrat."
-      });
-    }
-
-    const pin_hash = await bcrypt.hash(String(pin), 12);
-
-    const created = await sql`
+    const result = await sql`
       INSERT INTO users (
         police_id,
         pin_hash,
@@ -59,26 +64,42 @@ export default async function handler(req, res) {
         active
       )
       VALUES (
-        ${String(police_id).trim()},
-        ${pin_hash},
-        ${String(full_name).trim()},
-        ${String(rank).trim()},
-        ${String(department).trim()},
+        ${police_id.trim()},
+        ${pinHash},
+        ${full_name.trim()},
+        ${rank.trim()},
+        ${department.trim()},
         'MEMBRU',
-        true
+        false
       )
-      RETURNING id, police_id, full_name, rank, department, role
+      RETURNING
+        id,
+        police_id,
+        full_name,
+        rank,
+        department,
+        role,
+        active
     `;
 
     return res.status(201).json({
       success: true,
-      message: "Contul a fost creat cu succes.",
-      user: created[0]
+      message: "Cont creat. Așteaptă aprobarea administratorului.",
+      user: result[0]
     });
 
   } catch (error) {
-    console.error("Register error:", error);
+    if (error.code === "23505") {
+      return res.status(409).json({
+        success: false,
+        error: "Acest ID este deja înregistrat."
+      });
+    }
+
+    console.error("REGISTER ERROR:", error);
+
     return res.status(500).json({
+      success: false,
       error: "Nu s-a putut crea contul."
     });
   }
